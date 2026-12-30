@@ -9,3 +9,4 @@ minifb = "0.29.1"
 [[bin]]
 name = "oxide-rast"
 path = "src/main.rs"
+# path = "src/models.rs"

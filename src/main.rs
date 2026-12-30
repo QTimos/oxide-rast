@@ -139,10 +139,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let angle: f32 = 0.01;
     let mut last_frame_end = Instant::now();
-    // let mut cube: Object3D = make_cube();
-    let mut obj: Object3D = parse_obj_file_into_3d_object(String::from("assets/low-poly-mill.obj"));
-    obj.set_position((0.0, 0.0, 155.0));
-    obj.set_visibility(148.0, 0.2);
+    let mut cube: Object3D = make_cube();
+    let mut obj: Object3D = parse_obj_file_into_3d_object(String::from("assets/Lowpoly_tree_sample.obj"));
+    obj.set_position((0.0, 0.0, 55.0));
+    obj.set_visibility(48.0, 0.2);
 
     while window.is_open() && !window.is_key_down(Key::Escape) {
         engine.clear(&mut buffer, 0xFF0F111A);
@@ -154,8 +154,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         //     ((WIN_WIDTH as i32 / 2) + 60, (WIN_HEIGHT as i32 / 2) + 10),
         //     0xFFFF0000,
         //     );
+        // cube.rotate((0.0, angle, 0.0));
         obj.rotate((0.0, angle, 0.0));
-        engine.render_3d_mesh(& mut buffer, &mut obj);
+        engine.render_3d_mesh(&mut buffer, &mut obj);
+        // engine.render_3d_mesh(
+        //     &mut buffer,
+        //     &mut cube
+        //     );
 
         window.update_with_buffer(&buffer, WIN_WIDTH, WIN_HEIGHT)?;
         let elapsed = last_frame_end.elapsed();

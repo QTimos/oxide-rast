@@ -2,14 +2,6 @@ use std::f32::consts::PI;
 use std::cmp::{ max, min };
 use std::collections::HashMap;
 
-#[derive(Clone, Eq, PartialEq, Hash)]
-pub enum DirEnum {
-    N = 1,
-    E = 2,
-    S = 4,
-    W = 8,
-    NONE = 0
-}
 
 pub struct Object3D {
     pub xv: Vec<f32>,
@@ -270,67 +262,6 @@ impl Engine {
                 let right_cov = right - far_right as f32;
                 let fg = self.get_u32_from_argb(((a as f32 * right_cov) as u32, r, g, b));
                 self.plot_pixel(buffer, far_right, y, None, fg, false);
-            }
-        }
-    }
-
-    pub fn draw_sliced_circle(
-        &mut self,
-        buffer: &mut [u32],
-        cx: i32,
-        cy: i32,
-        radius: i32,
-        angle: f32,
-        dir: DirEnum,
-        color: u32,
-    ) {
-        let (a, r, g, b) = self.get_argb_form_u32(color);
-
-        let half_ang = (angle / 2.0).to_radians();
-
-        let mut dir_map: HashMap<DirEnum, f32> = HashMap::new();
-        dir_map.insert(DirEnum::N, -(PI / 2.0));
-        dir_map.insert(DirEnum::W, PI);
-        dir_map.insert(DirEnum::S, PI / 2.0);
-        dir_map.insert(DirEnum::E, 0.0);
-        let mouth = dir_map.get(&dir);
-
-        let two_pi = PI * 2.0;
-        let half_pi = PI / 2.0;
-
-        let miny = max(0, cy - radius);
-        let maxy = min(self.height as i32 - 1, cy + radius);
-        let minx = max(0, cx - radius);
-        let maxx = min(self.height as i32 - 1, cx + radius);
-
-        for y in miny..=maxy {
-            let ys = (y - cy) as f32 * (y - cy) as f32;
-            let fy = (y - cy) as f32;
-            for x in minx..=maxx {
-                let fx = (x - cx) as f32;
-                let xs = (x - cx) as f32 * (x - cx) as f32;
-                let dist = (xs + ys).sqrt();
-
-                let mut circle_cov = radius as f32 + 0.5 - dist;
-                if circle_cov <= 0.0 { continue }
-                if circle_cov > 1.0 { circle_cov = 1.0 }
-
-                if let Some(mouth) = mouth {
-                    let mut ang = fy.atan2(fx) - mouth;
-                    ang = (ang + PI) % two_pi - PI;
-                    ang = ang.abs();
-                    let s = dist * ((ang.abs() - half_ang).min(half_pi));
-
-                    let mut wedge_cov = s + 0.5;
-                    if wedge_cov <= 0.0 { continue }
-                    if wedge_cov > 1.0 { wedge_cov = 1.0 }
-
-                    let final_a = (a as f32 * circle_cov * wedge_cov) as i32;
-                    if final_a > 0 {
-                        let fg = self.get_u32_from_argb((final_a as u32, r, g, b));
-                        self.plot_pixel(buffer, x, y, None, fg, false);
-                    }
-                }
             }
         }
     }
@@ -602,6 +533,12 @@ impl Engine {
 
             tmp_vertices.push((x, y, z));
         }
+        // for v in tmp_vertices {
+        //     let (x, y, z) = v;
+        //
+        //     let b = self.project(x, y, z);
+        //     self.point(buffer, b.0, b.1);
+        // }
         let mut j = 0;
         while j < object.tri_count {
             let triv1 = object.triv[(j+0) as usize];
@@ -711,6 +648,7 @@ impl Engine {
             0xFF000000,
             );
     }
+
     pub fn draw_triangle(
         &mut self,
         buffer: &mut [u32],
@@ -757,16 +695,3 @@ impl Engine {
         }
     }
 }
-
- 
-// fn main() {
-//     let fg = 0xFFFF0000 as u32;
-//     let color1 = ((fg >> 24 & 0xFF), (fg >> 16 & 0xFF), ((fg >> 8 & 0xFF)), (fg & 0xFF));
-//     let mut recon = color1.0 << 24;
-//     recon |= color1.1 << 16;
-//     recon |= color1.2 << 8;
-//     recon |= color1.3;
-//
-//     println!("{:?}", color1);
-//     println!("{:x}", recon);
-// }
