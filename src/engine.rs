@@ -460,7 +460,7 @@ impl Engine {
             (px1, py1, pz1, px2, py2, pz2) = (px2, py2, pz2, px1, py1, pz1);
         }
 
-        let bias = 0.005;
+        let bias = 0.00005;
         self.plot_pixel(buffer, px1, py1, Some(pz1 + bias), color, steep);
         self.plot_pixel(buffer, px2, py2, Some(pz2 + bias), color, steep);
 

@@ -20,6 +20,7 @@ where
 
     for line in lines.map_while(Result::ok) {
         let line = line.trim();
+        println!("{}", line);
         if line.starts_with("v ") {
             let coords: Vec<f32> = line
                 .split_whitespace()
@@ -30,6 +31,7 @@ where
             if coords.len() >= 3 {
                 obj.add_vertex(coords[0], coords[1], coords[2]);
             }
+
         } else if line.starts_with("f ") {
             let face_indices: Vec<u32> = line
                 .split_whitespace()
@@ -118,11 +120,11 @@ fn make_cube() -> Object3D {
 
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    const WIN_WIDTH: usize = 2000;
-    const WIN_HEIGHT: usize = 2000;
+    const WIN_WIDTH: usize = 1500;
+    const WIN_HEIGHT: usize = 1500;
 
     let mut window = Window::new(
-        "PacMan",
+        "Window",
         WIN_WIDTH,
         WIN_HEIGHT,
         WindowOptions {
@@ -135,12 +137,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut buffer: Vec<u32> = vec![0xFF000000; WIN_WIDTH * WIN_HEIGHT];
     let mut engine = engine::Engine::new(WIN_WIDTH as u32, WIN_HEIGHT as u32);
 
-    let angle: f32 = 0.03;
+    let angle: f32 = 0.01;
     let mut last_frame_end = Instant::now();
     // let mut cube: Object3D = make_cube();
-    let mut obj: Object3D = parse_obj_file_into_3d_object(String::from("assets/Lowpoly_tree_sample.obj"));
-    obj.set_position((0.0, 0.0, 45.0));
-    obj.set_visibility(38.0, 0.2);
+    let mut obj: Object3D = parse_obj_file_into_3d_object(String::from("assets/low-poly-mill.obj"));
+    obj.set_position((0.0, 0.0, 155.0));
+    obj.set_visibility(148.0, 0.2);
 
     while window.is_open() && !window.is_key_down(Key::Escape) {
         engine.clear(&mut buffer, 0xFF0F111A);
@@ -157,7 +159,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         window.update_with_buffer(&buffer, WIN_WIDTH, WIN_HEIGHT)?;
         let elapsed = last_frame_end.elapsed();
-        // println!("{}", 1000 / elapsed.as_millis());
+        println!("{}", 1000 / elapsed.as_millis());
         last_frame_end = Instant::now();
     }
 
