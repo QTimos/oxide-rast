@@ -116,7 +116,7 @@ impl Engine {
     }
 
     fn aplly_alpha(&mut self, fg: u32) -> u32 {
-        let bg_color = self.get_argb_form_u32(0xFF000000);
+        let bg_color = self.get_argb_form_u32(0xFF0F111A);
         let fg_color = self.get_argb_form_u32(fg);
 
         let fg_alpha = self.get_alpha_percentage(fg_color.0);

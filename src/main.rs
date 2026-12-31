@@ -20,7 +20,7 @@ where
 
     for line in lines.map_while(Result::ok) {
         let line = line.trim();
-        println!("{}", line);
+        // println!("{}", line);
         if line.starts_with("v ") {
             let coords: Vec<f32> = line
                 .split_whitespace()
@@ -139,10 +139,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let angle: f32 = 0.01;
     let mut last_frame_end = Instant::now();
-    let mut cube: Object3D = make_cube();
-    let mut obj: Object3D = parse_obj_file_into_3d_object(String::from("assets/Lowpoly_tree_sample.obj"));
-    obj.set_position((0.0, 0.0, 55.0));
-    obj.set_visibility(48.0, 0.2);
+    // let mut cube: Object3D = make_cube();
+    let mut obj: Object3D = parse_obj_file_into_3d_object(String::from("assets/low-poly-mill.obj"));
+    obj.set_visibility(148.0, 0.2);
+    obj.set_position((0.0, 0.0, 155.0));
 
     while window.is_open() && !window.is_key_down(Key::Escape) {
         engine.clear(&mut buffer, 0xFF0F111A);
@@ -157,6 +157,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         // cube.rotate((0.0, angle, 0.0));
         obj.rotate((0.0, angle, 0.0));
         engine.render_3d_mesh(&mut buffer, &mut obj);
+        // if pos_z > 13.0 {
+        //     pos_z -= 0.1;
+        // }
         // engine.render_3d_mesh(
         //     &mut buffer,
         //     &mut cube
